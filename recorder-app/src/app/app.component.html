@@ -1,0 +1,51 @@
+<div class="container">
+  <div class="sidebar">
+    <h2>Recorder</h2>
+
+    <div class="control-group">
+      <label>Target URL:</label>
+      <input type="text" [(ngModel)]="targetUrl" placeholder="https://example.com">
+      <button (click)="navigateToUrl()">Go</button>
+    </div>
+
+    <div class="control-group">
+      <label>Concurrent Users:</label>
+      <input type="number" [(ngModel)]="concurrentUsers" min="1" max="50" style="width: 60px;">
+
+      <label>Perf Threshold:</label>
+      <input type="number" [(ngModel)]="performanceThreshold" min="0" max="100" style="width: 60px;">
+    </div>
+
+    <div class="control-group">
+      <button (click)="toggleRecording()" [class.recording]="isRecording">
+        {{ isRecording ? 'Stop Recording' : 'Start Recording' }}
+      </button>
+      <button (click)="clearEvents()">Clear</button>
+    </div>
+
+    <div class="events-list">
+      <h3>Events ({{ events.length }})</h3>
+      <ul>
+        <li *ngFor="let evt of events">
+          <span class="badg">{{ evt.type }}</span>
+          <span class="selector">{{ evt.selector }}</span>
+          <span *ngIf="evt.value" class="value">"{{ evt.value }}"</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="script-preview" *ngIf="generatedScript">
+      <h3>Generated Script</h3>
+      <textarea readonly>{{ generatedScript }}</textarea>
+    </div>
+
+    <button *ngIf="events.length > 0" (click)="generateScript()" class="generate-btn">
+      Generate Script
+    </button>
+  </div>
+
+  <!-- The right side is reserved for the Electron BrowserView -->
+  <div class="webview-placeholder">
+    <!-- BrowserView overlays here -->
+  </div>
+</div>

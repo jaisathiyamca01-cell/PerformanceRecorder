@@ -1,0 +1,12 @@
+node_modules/
+playwright-report/
+test-results/
+reports/
+dist/
+.DS_Store
+.env
+thumbs.db
+npm-debug.log
+yarn-error.log
+.idea/
+.vscode/
